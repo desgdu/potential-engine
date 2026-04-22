@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBTI人格测试 - 寻找你的灵魂搭子</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>MBTI人格测试</h1>
+            <p>探索你的人格类型，找到最适合的搭子</p>
+        </header>
+
+        <div class="intro-section" id="intro">
+            <div class="card">
+                <h2>什么是MBTI？</h2>
+                <p>MBTI（迈尔斯-布里格斯类型指标）是一种流行的人格测试工具，通过四个维度来描述人格：</p>
+                <ul class="dimensions">
+                    <li><strong>外向(E) - 内向(I)</strong></li>
+                    <li><strong>感觉(S) - 直觉(N)</strong></li>
+                    <li><strong>思考(T) - 情感(F)</strong></li>
+                    <li><strong>判断(J) - 感知(P)</strong></li>
+                </ul>
+                <button class="start-btn" onclick="startTest()">开始测试</button>
+            </div>
+        </div>
+
+        <div class="test-section" id="test" style="display: none;">
+            <div class="progress-bar">
+                <div class="progress" id="progress"></div>
+            </div>
+            <div class="question-number">
+                <span id="current">1</span> / <span id="total">20</span>
+            </div>
+            <div class="card question-card">
+                <h3 id="question"></h3>
+                <div class="options">
+                    <button class="option-btn" onclick="selectAnswer(0)">A. <span id="opt0"></span></button>
+                    <button class="option-btn" onclick="selectAnswer(1)">B. <span id="opt1"></span></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="result-section" id="result" style="display: none;">
+            <div class="card result-card">
+                <div class="type-display">
+                    <span class="type" id="personality-type"></span>
+                    <span class="type-name" id="type-name"></span>
+                </div>
+                <div class="type-description" id="description"></div>
+                <div class="traits">
+                    <h4>核心特质</h4>
+                    <div class="trait-grid" id="traits"></div>
+                </div>
+                <div class="matches">
+                    <h4>最佳搭子匹配</h4>
+                    <div class="match-list" id="matches"></div>
+                </div>
+                <button class="restart-btn" onclick="restartTest()">重新测试</button>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>© 2024 MBTI人格测试 | 找到你的灵魂搭子</p>
+        </footer>
+    </div>
+
+    <script src="scripts/mbti.js"></script>
+</body>
+</html>
